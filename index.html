@@ -1,110 +1,646 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portal de Rutas APE - Física</title>
-    <style>
-        :root {
-            --primary: #2563eb; --primary-dark: #1d4ed8; --success: #16a34a;
-            --bg: #f8fafc; --card: #ffffff; --text: #1e293b; --text-light: #64748b;
-            --cv-color: #e94560; --cv-dark: #b91c1c;
-        }
-        body { 
-            font-family: 'Segoe UI', system-ui, sans-serif; 
-            background: var(--bg); 
-            color: var(--text); 
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            min-height: 100vh; 
-            margin: 0; 
-            padding: 20px;
-            box-sizing: border-box;
-        }
-        .container { 
-            max-width: 600px; 
-            width: 100%;
-            text-align: center;
-        }
-        .header { 
-            margin-bottom: 30px; 
-        }
-        .header h1 { 
-            color: var(--primary); 
-            margin-bottom: 10px; 
-            font-size: 2rem;
-        }
-        .header p { 
-            color: var(--text-light); 
-            font-size: 1.1rem;
-        }
-        .card { 
-            background: var(--card); 
-            padding: 40px; 
-            border-radius: 16px; 
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08); 
-        }
-        .menu-btn { 
-            display: block; 
-            width: 100%;
-            padding: 20px; 
-            margin: 15px 0; 
-            color: white; 
-            text-decoration: none; 
-            border-radius: 10px; 
-            font-weight: 600; 
-            font-size: 1.1rem;
-            transition: 0.3s; 
-            box-sizing: border-box;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        /* Estilos para el botón de Mecánica (ct.html) */
-        .btn-mec { 
-            background: var(--primary); 
-        }
-        .btn-mec:hover { 
-            background: var(--primary-dark); 
-            transform: translateY(-3px);
-            box-shadow: 0 6px 15px rgba(37, 99, 235, 0.3);
-        }
-        /* Estilos para el botón de Mecánica Completa (cv.html) */
-        .btn-cv { 
-            background: linear-gradient(135deg, #e94560, #0f3460); 
-        }
-        .btn-cv:hover { 
-            background: linear-gradient(135deg, #f77f00, #e94560);
-            transform: translateY(-3px);
-            box-shadow: 0 6px 15px rgba(233, 69, 96, 0.4);
-        }
-        .icon {
-            margin-right: 10px;
-            font-size: 1.4rem;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APE Física 2° BACH CV · Mecánica Completa</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px;
+  }
+  .container {
+    background: rgba(255,255,255,0.97);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    padding: 30px;
+    max-width: 800px;
+    width: 100%;
+  }
+  h1 { color: #0f3460; text-align: center; margin-bottom: 8px; font-size: 1.7em; }
+  h2 { color: #e94560; margin-bottom: 15px; }
+  .subtitle { text-align: center; color: #16213e; margin-bottom: 20px; font-size: 1em; }
+  .screen { display: none; }
+  .screen.active { display: block; animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .btn {
+    background: linear-gradient(135deg, #e94560, #0f3460);
+    color: white; border: none; padding: 10px 20px;
+    border-radius: 10px; font-size: 0.95em; cursor: pointer;
+    margin: 4px; transition: all 0.2s; font-weight: 600;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(233,69,96,0.4); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn.secondary { background: linear-gradient(135deg, #6c757d, #adb5bd); }
+  .btn.success { background: linear-gradient(135deg, #2a9d8f, #52b788); }
+  .btn.danger { background: linear-gradient(135deg, #e63946, #f77f00); }
+  input[type="text"], input[type="password"] {
+    width: 100%; padding: 12px; border: 2px solid #e0e0e0;
+    border-radius: 10px; font-size: 1em; margin: 8px 0; outline: none;
+  }
+  input:focus { border-color: #e94560; }
+  .xp-bar {
+    background: #e0e0e0; border-radius: 20px; padding: 4px;
+    margin: 15px 0; overflow: hidden;
+  }
+  .xp-fill {
+    background: linear-gradient(90deg, #e94560, #f77f00);
+    height: 24px; border-radius: 16px; display: flex;
+    align-items: center; justify-content: center;
+    color: white; font-weight: bold; transition: width 0.5s;
+  }
+  .mission-card {
+    background: #f8f9fa; border-left: 5px solid #0f3460;
+    padding: 14px; margin: 10px 0; border-radius: 8px;
+    transition: transform 0.2s;
+  }
+  .mission-card.completed { border-left-color: #2a9d8f; background: #e8f5e9; }
+  .mission-card.locked { opacity: 0.5; border-left-color: #adb5bd; }
+  .mission-card:hover:not(.locked) { transform: translateX(5px); }
+  .question-box {
+    background: #fff3cd; padding: 18px; border-radius: 12px; margin: 12px 0;
+  }
+  .option {
+    background: white; padding: 11px; margin: 7px 0;
+    border-radius: 8px; cursor: pointer;
+    border: 2px solid transparent; transition: all 0.2s;
+  }
+  .option:hover { border-color: #e94560; background: #ffe8ec; }
+  .option.correct { border-color: #2a9d8f; background: #b7e4c7; }
+  .option.wrong { border-color: #e63946; background: #ffc9c9; }
+  .feedback {
+    margin-top: 10px; padding: 10px; border-radius: 8px;
+    font-size: 0.95em; display: none;
+  }
+  .feedback.correct { background: #d4edda; color: #155724; display: block; }
+  .feedback.wrong { background: #f8d7da; color: #721c24; display: block; }
+  .badge {
+    display: inline-block; background: #e94560; color: white;
+    padding: 2px 8px; border-radius: 10px; font-size: 0.8em; margin-left: 6px;
+  }
+  .badge.xp { background: #f77f00; }
+  .badge.success { background: #2a9d8f; }
+  .alert { padding: 12px; border-radius: 8px; margin: 10px 0; }
+  .alert.warning { background: #fff3cd; border-left: 4px solid #f77f00; color: #856404; }
+  .alert.info { background: #d1ecf1; border-left: 4px solid #0f3460; color: #0c5460; }
+  .alert.success { background: #d4edda; border-left: 4px solid #2a9d8f; color: #155724; }
+  .concept-box {
+    background: linear-gradient(135deg, #fff3cd, #ffe8ec);
+    padding: 18px; border-radius: 12px; margin: 12px 0; line-height: 1.6;
+  }
+  .concept-box h3 { color: #0f3460; margin-bottom: 8px; }
+  .formula {
+    background: white; padding: 8px; border-radius: 6px;
+    text-align: center; font-family: 'Courier New', monospace;
+    margin: 6px 0; border-left: 3px solid #e94560;
+  }
+  .top-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 15px; padding-bottom: 12px; border-bottom: 2px solid #e0e0e0;
+  }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.85em; }
+  th, td { padding: 7px; border: 1px solid #e0e0e0; text-align: left; }
+  th { background: #0f3460; color: white; }
+</style>
 </head>
 <body>
+<div class="container">
 
-    <div class="container">
-        <div class="header">
-            <h1>🔬 Portal de Rutas APE</h1>
-            <p>Seleccioná el módulo de Física al que querés ingresar</p>
-        </div>
-        
-        <div class="card">
-            <!-- Enlace al archivo ct.html (APE Mecánica básico) -->
-            <a href="ct.html" class="menu-btn btn-mec">
-                <span class="icon">⚙️</span> APE Física 2° EMS — Mecánica
-            </a>
-            
-            <!-- Enlace al archivo cv.html (APE Mecánica Completa / CV) -->
-            <a href="cv.html" class="menu-btn btn-cv">
-                <span class="icon">🚀</span> APE Física 2° BACH CV — Mecánica Completa
-            </a>
-        </div>
+  <!-- LOGIN -->
+  <div id="screen-login" class="screen active">
+    <h1>🔬 APE Física 2° BACH CV</h1>
+    <p class="subtitle">Mecánica Completa · 7 Misiones en 2 Semanas</p>
+    <div class="alert info">🚪 <strong>Acceso a Ruta APE</strong><br>Ingresá tu <strong>Apellido</strong> para cargar tu progreso.</div>
+    <input type="text" id="apellido" placeholder="Ej: García" />
+    <button class="btn" onclick="login()">🔓 Ingresar a mi Ruta</button>
+    <button class="btn secondary" onclick="showScreen('screen-teacher-login')">🔑 Acceso Docente</button>
+  </div>
+
+  <!-- MAPA -->
+  <div id="screen-map" class="screen">
+    <div class="top-bar">
+      <button class="btn secondary" onclick="logout()">← Volver</button>
+      <div>
+        <span id="student-name"></span><br>
+        <small>XP: <span id="xp-display">0</span> · Misiones: <span id="missions-display">0</span>/7</small>
+      </div>
     </div>
+    <h2>🗺️ Mapa de Misiones</h2>
+    <div class="xp-bar"><div class="xp-fill" id="xp-bar-fill" style="width:0%">0 XP</div></div>
+    <div id="missions-container"></div>
+  </div>
 
+  <!-- FASE 1: LECTURA -->
+  <div id="screen-phase1" class="screen">
+    <h2 id="phase1-title">📘 Fase 1: Lectura Clave</h2>
+    <div class="concept-box" id="phase1-content"></div>
+    <button class="btn success" onclick="completePhase1()">✅ He leído y comprendido</button>
+    <button class="btn secondary" onclick="showScreen('screen-map')">← Volver</button>
+  </div>
+
+  <!-- FASE 2: EVALUACIÓN -->
+  <div id="screen-phase2" class="screen">
+    <h2>🧠 Fase 2: Evaluación Cognitiva</h2>
+    <p>Pregunta <span id="q-current">1</span> de 5.</p>
+    <div class="question-box">
+      <p id="q-text" style="font-weight:600; margin-bottom:12px;"></p>
+      <div id="q-options"></div>
+      <div id="q-feedback" class="feedback"></div>
+    </div>
+    <button class="btn" id="btn-next" onclick="nextQuestion()" disabled>Siguiente →</button>
+  </div>
+
+  <!-- RESULTADO FASE 2 -->
+  <div id="screen-phase2-result" class="screen">
+    <h2>📊 Resultado</h2>
+    <div class="alert" id="result-alert"></div>
+    <p>Puntaje: <strong><span id="score-display">0</span> / 5</strong></p>
+    <button class="btn" id="btn-retry" onclick="retryPhase2()">🔄 Reintentar</button>
+    <button class="btn success" id="btn-to-phase3" onclick="startPhase(3)" disabled>✅ Ir al Laboratorio</button>
+    <button class="btn secondary" onclick="showScreen('screen-map')">← Volver</button>
+  </div>
+
+  <!-- FASE 3: PRÁCTICA -->
+  <div id="screen-phase3" class="screen">
+    <h2>🔬 Fase 3: Desafío Práctico</h2>
+    <div class="alert info" id="phase3-instruction"></div>
+    <p style="margin:12px 0;">📸 Realizá el montaje y pedile al docente el <strong>Código de Validación</strong>:</p>
+    <input type="text" id="lab-code" placeholder="Código del docente" />
+    <button class="btn success" onclick="validateLab()">🔓 Validar</button>
+    <button class="btn secondary" onclick="showScreen('screen-map')">← Volver</button>
+  </div>
+
+  <!-- FINAL -->
+  <div id="screen-final" class="screen">
+    <h1>🏆 ¡Ruta Completada!</h1>
+    <div class="alert success">
+      <strong>Felicitaciones <span id="final-name"></span></strong><br>
+      Has completado las 7 misiones de la APE de Mecánica.
+    </div>
+    <p>XP total: <strong><span id="final-xp">0</span></strong></p>
+    <button class="btn" onclick="logout()">🚪 Salir</button>
+  </div>
+
+  <!-- DOCENTE -->
+  <div id="screen-teacher-login" class="screen">
+    <h2>🔑 Panel Docente</h2>
+    <input type="password" id="teacher-pass" placeholder="Clave docente" />
+    <button class="btn" onclick="teacherLogin()">Entrar</button>
+    <button class="btn secondary" onclick="showScreen('screen-login')">← Cerrar</button>
+  </div>
+
+  <div id="screen-teacher" class="screen">
+    <h2>📊 Registro de Progreso</h2>
+    <table id="teacher-table">
+      <thead><tr><th>Apellido</th><th>Misión</th><th>Intentos</th><th>Puntaje</th><th>Estado</th><th>Código</th></tr></thead>
+      <tbody id="teacher-tbody"></tbody>
+    </table>
+    <div class="alert warning" style="margin-top:15px;">⚠️ Solo el docente puede reiniciar progresos.</div>
+    <input type="text" id="reset-apellido" placeholder="Apellido a reiniciar" />
+    <button class="btn danger" onclick="resetStudent()">🗑️ Borrar Progreso</button>
+    <button class="btn secondary" onclick="logout()">← Cerrar</button>
+  </div>
+
+</div>
+
+<script>
+// ============ DATOS DE LAS 7 MISIONES ============
+const MISSIONS = [
+  {
+    id: 1, icon: '🚀', name: 'Cinemática y Dinámica Lineal',
+    theory: `<h3>🚀 Leyes de Newton y Dinámica</h3>
+      <p><strong>1ª Ley (Inercia):</strong> Un cuerpo mantiene su estado de reposo o MRU si la fuerza neta es cero.</p>
+      <p><strong>2ª Ley:</strong> F⃗ = m · a⃗</p>
+      <div class="formula">ΣF = m · a</div>
+      <p><strong>3ª Ley (Acción-Reacción):</strong> Toda fuerza tiene una fuerza igual y opuesta.</p>
+      <h3 style="margin-top:10px;">📈 Gráficos cinemáticos</h3>
+      <p>La pendiente del gráfico x-t es la velocidad. La pendiente del gráfico v-t es la aceleración. El área bajo la curva v-t es el desplazamiento.</p>
+      <h3 style="margin-top:10px;">🎯 Vectores</h3>
+      <p>Las fuerzas son magnitudes vectoriales: tienen módulo, dirección y sentido. Se descomponen en componentes x e y.</p>`,
+    lab: '📏 <strong>Práctica:</strong> Estudio dinámico de un movimiento rectilíneo y caída libre. Registrá con un sensor o cronómetro la posición en función del tiempo de un carrito en plano inclinado y de una esfera en caída. Graficá x-t y v-t.',
+    code: 'M1-2026',
+    questions: [
+      { q: "1. Según la 1ª Ley de Newton, si la fuerza neta sobre un cuerpo es cero, el cuerpo:", opts: ["Siempre está en reposo", "Se mueve con aceleración constante", "Mantiene su estado de reposo o MRU", "Se detiene gradualmente"], correct: 2, fb: "Correcto: un cuerpo con ΣF=0 mantiene velocidad constante (o reposo)." },
+      { q: "2. La pendiente del gráfico posición-tiempo representa:", opts: ["La aceleración", "La velocidad", "La fuerza neta", "El desplazamiento"], correct: 1, fb: "Correcto: dx/dt = v. La pendiente de x(t) es la velocidad." },
+      { q: "3. En la 2ª Ley de Newton, si duplicamos la masa manteniendo la fuerza, la aceleración:", opts: ["Se duplica", "Se mantiene", "Se reduce a la mitad", "Se cuadruplica"], correct: 2, fb: "Correcto: a = F/m, si m se duplica, a se reduce a la mitad." },
+      { q: "4. En caída libre (sin rozamiento), la aceleración es:", opts: ["Cero", "Variable", "Constante e igual a g", "Depende de la masa"], correct: 2, fb: "Correcto: todos los cuerpos caen con la misma aceleración g ≈ 9.8 m/s²." },
+      { q: "5. La 3ª Ley de Newton establece que las fuerzas de acción y reacción:", opts: ["Se anulan entre sí", "Actúan sobre el mismo cuerpo", "Actúan sobre cuerpos diferentes", "Son siempre mayores las de acción"], correct: 2, fb: "Correcto: acción y reacción actúan sobre cuerpos distintos, por eso no se anulan." }
+    ]
+  },
+  {
+    id: 2, icon: '🔗', name: 'Fuerzas y Sistemas Vinculados',
+    theory: `<h3>🔗 Sistemas Vinculados</h3>
+      <p>Son sistemas de dos o más cuerpos conectados (por cuerdas, contacto, poleas). Se analizan aplicando la 2ª Ley a cada cuerpo por separado.</p>
+      <div class="formula">ΣF₁ = m₁·a &nbsp;&nbsp; ΣF₂ = m₂·a</div>
+      <p>La aceleración es común a todos los cuerpos vinculados.</p>
+      <h3 style="margin-top:10px;">🛑 Fuerzas de Rozamiento</h3>
+      <p>Se oponen al movimiento o tendencia al movimiento.</p>
+      <div class="formula">fᵣ = μ · N</div>
+      <p><strong>μₑ</strong>: coeficiente de rozamiento estático (antes del movimiento).<br>
+      <strong>μₖ</strong>: coeficiente de rozamiento cinético (durante el movimiento).</p>
+      <h3 style="margin-top:10px;">➕ Superposición de Fuerzas</h3>
+      <p>La fuerza resultante es la suma vectorial de todas las fuerzas aplicadas: F⃗ᵣ = ΣF⃗ᵢ</p>`,
+    lab: '📏 <strong>Práctica:</strong> Medición de fuerzas de rozamiento y superposición. Usá un dinamómetro para medir la fuerza necesaria para iniciar y mantener el movimiento de un bloque sobre distintas superficies.',
+    code: 'M2-2026',
+    questions: [
+      { q: "1. En un sistema de dos bloques conectados por una cuerda ideal, la aceleración:", opts: ["Es diferente para cada bloque", "Es la misma para ambos bloques", "Depende solo del más pesado", "Es cero"], correct: 1, fb: "Correcto: al estar vinculados, comparten la misma aceleración." },
+      { q: "2. La fuerza de rozamiento cinético es:", opts: ["Mayor que el estático máximo", "Igual al estático máximo", "Menor que el estático máximo", "Independiente de la normal"], correct: 2, fb: "Correcto: μₖ < μₑ, por eso cuesta más iniciar el movimiento que mantenerlo." },
+      { q: "3. La fuerza de rozamiento se calcula como:", opts: ["f = μ · m", "f = μ · N", "f = μ · g", "f = μ · v"], correct: 1, fb: "Correcto: f = μ·N, donde N es la fuerza normal." },
+      { q: "4. La resultante de varias fuerzas se obtiene:", opts: ["Sumando sus módulos", "Restando las mayores", "Mediante suma vectorial", "Multiplicando sus módulos"], correct: 2, fb: "Correcto: las fuerzas son vectores y se suman vectorialmente." },
+      { q: "5. Si un bloque está en reposo sobre un plano horizontal, la fuerza de rozamiento es:", opts: ["μₑ·N", "μₖ·N", "Cero (si no hay fuerza aplicada horizontal)", "Igual al peso"], correct: 2, fb: "Correcto: sin fuerza aplicada horizontal, no hay rozamiento." }
+    ]
+  },
+  {
+    id: 3, icon: '🧲', name: 'Elasticidad y Dinamómetro',
+    theory: `<h3>🧲 Elasticidad</h3>
+      <p>Un material elástico se deforma bajo la acción de una fuerza y recupera su forma al retirarla, dentro del <strong>límite elástico</strong>.</p>
+      <h3 style="margin-top:10px;">📐 Ley de Hooke</h3>
+      <p>La fuerza elástica es proporcional a la deformación:</p>
+      <div class="formula">F = -k · x</div>
+      <p><strong>k</strong>: constante elástica del resorte [N/m]<br>
+      <strong>x</strong>: deformación respecto a la posición de equilibrio [m]</p>
+      <h3 style="margin-top:10px;">🔧 Dinamómetro</h3>
+      <p>Instrumento que mide fuerzas usando un resorte calibrado. Se construye marcando deformaciones conocidas con masas patrón.</p>`,
+    lab: '📏 <strong>Práctica:</strong> Construcción de un dinamómetro. Colgá masas conocidas de un resorte, medí las deformaciones y construí una escala. Verificá la Ley de Hooke graficando F vs x.',
+    code: 'M3-2026',
+    questions: [
+      { q: "1. La Ley de Hooke establece que:", opts: ["La fuerza es inversamente proporcional a la deformación", "La fuerza es proporcional a la deformación", "La deformación es independiente de la fuerza", "La constante k depende de la fuerza"], correct: 1, fb: "Correcto: F = k·x, proporcionalidad directa." },
+      { q: "2. La constante elástica k se mide en:", opts: ["N", "N/m", "kg/m", "J/m"], correct: 1, fb: "Correcto: k = F/x → [N/m]." },
+      { q: "3. Si duplicamos la fuerza aplicada a un resorte (dentro del límite elástico), la deformación:", opts: ["Se mantiene", "Se duplica", "Se cuadruplica", "Se reduce a la mitad"], correct: 1, fb: "Correcto: por la proporcionalidad de Hooke, x se duplica." },
+      { q: "4. Un dinamómetro funciona basándose en:", opts: ["La gravedad", "La Ley de Hooke", "El rozamiento", "La inercia"], correct: 1, fb: "Correcto: mide fuerzas mediante la deformación de un resorte calibrado." },
+      { q: "5. Fuera del límite elástico, el material:", opts: ["Sigue la Ley de Hooke", "Se rompe inmediatamente", "Sufre deformación permanente", "Aumenta su constante k"], correct: 2, fb: "Correcto: supera el régimen elástico y queda deformado permanentemente." }
+    ]
+  },
+  {
+    id: 4, icon: '🔄', name: 'Rotación y Sólidos',
+    theory: `<h3>🔄 Sólidos y Centro de Masas</h3>
+      <p>El <strong>centro de masas (CM)</strong> es el punto donde se concentra toda la masa del sistema para efectos de traslación. Coincide con el <strong>centro de gravedad (CG)</strong> en campo gravitatorio uniforme.</p>
+      <h3 style="margin-top:10px;">⚖️ Momento de una Fuerza</h3>
+      <p>El momento (o torque) mide la capacidad de una fuerza para producir rotación:</p>
+      <div class="formula">τ = F · d⊥ = r × F</div>
+      <p><strong>d⊥</strong>: brazo de palanca (distancia perpendicular al eje).</p>
+      <h3 style="margin-top:10px;">🌀 Movimiento Circular</h3>
+      <p>Magnitudes angulares: posición angular (θ), velocidad angular (ω), aceleración angular (α).</p>
+      <div class="formula">v = ω · r &nbsp;&nbsp; a꜀ = ω² · r = v²/r</div>`,
+    lab: '📏 <strong>Práctica:</strong> Movimiento circular. Medí el período y la velocidad de un objeto en trayectoria circular. Calculá la aceleración centrípeta.',
+    code: 'M4-2026',
+    questions: [
+      { q: "1. El momento de una fuerza (torque) depende de:", opts: ["Solo la fuerza aplicada", "Solo la distancia al eje", "La fuerza y el brazo de palanca", "La masa del cuerpo"], correct: 2, fb: "Correcto: τ = F·d⊥." },
+      { q: "2. La velocidad angular ω se mide en:", opts: ["m/s", "rad/s", "rev/s", "N·m"], correct: 1, fb: "Correcto: ω se mide en radianes por segundo." },
+      { q: "3. La aceleración centrípeta apunta:", opts: ["En dirección del movimiento", "Hacia afuera del centro", "Hacia el centro de la trayectoria", "En dirección tangente"], correct: 2, fb: "Correcto: la aceleración centrípeta siempre apunta al centro." },
+      { q: "4. El centro de masas de un sistema es:", opts: ["Siempre el centro geométrico", "El punto donde se concentra la masa para efectos de traslación", "El punto más pesado", "El punto más alejado"], correct: 1, fb: "Correcto: es el punto equivalente para el movimiento de traslación." },
+      { q: "5. Si duplicamos la velocidad de un objeto en MCU, la aceleración centrípeta:", opts: ["Se mantiene", "Se duplica", "Se cuadruplica", "Se reduce a la mitad"], correct: 2, fb: "Correcto: a꜀ = v²/r, si v se duplica, a꜀ se cuadruplica." }
+    ]
+  },
+  {
+    id: 5, icon: '💥', name: 'Impulso y Choques',
+    theory: `<h3>💥 Impulso y Cantidad de Movimiento</h3>
+      <p>La <strong>cantidad de movimiento</strong> (o momento lineal) es:</p>
+      <div class="formula">p⃗ = m · v⃗</div>
+      <p>El <strong>impulso</strong> es el cambio de cantidad de movimiento:</p>
+      <div class="formula">I⃗ = F⃗ · Δt = Δp⃗</div>
+      <h3 style="margin-top:10px;">💫 Conservación</h3>
+      <p>En un sistema aislado, la cantidad de movimiento total se conserva:</p>
+      <div class="formula">Σp⃗ᵢ = Σp⃗f</div>
+      <p>Esto se aplica a choques en 1D y 2D, analizando componentes por separado.</p>`,
+    lab: '📏 <strong>Práctica:</strong> Rebote de dos pelotas y choque en 2D. Registrá con video el choque de dos esferas y verificá la conservación de la cantidad de movimiento en ambas direcciones.',
+    code: 'M5-2026',
+    questions: [
+      { q: "1. La cantidad de movimiento se define como:", opts: ["m · a", "m · v", "F · t", "m · g"], correct: 1, fb: "Correcto: p⃗ = m·v⃗." },
+      { q: "2. El impulso es igual a:", opts: ["La fuerza por la masa", "La variación de cantidad de movimiento", "La energía cinética", "El trabajo realizado"], correct: 1, fb: "Correcto: I⃗ = Δp⃗ (teorema del impulso)." },
+      { q: "3. En un sistema aislado, la cantidad de movimiento total:", opts: ["Aumenta con el tiempo", "Disminuye con el tiempo", "Se conserva", "Depende de las masas"], correct: 2, fb: "Correcto: ley de conservación de la cantidad de movimiento." },
+      { q: "4. En un choque en 2D, la conservación se aplica:", opts: ["Solo en x", "Solo en y", "En x y en y por separado", "En la dirección del choque"], correct: 2, fb: "Correcto: se analizan las componentes x e y por separado." },
+      { q: "5. Si duplicamos la velocidad de un cuerpo, su cantidad de movimiento:", opts: ["Se mantiene", "Se duplica", "Se cuadruplica", "Se reduce a la mitad"], correct: 1, fb: "Correcto: p = m·v, proporcional a v." }
+    ]
+  },
+  {
+    id: 6, icon: '⚡', name: 'Energía Mecánica',
+    theory: `<h3>⚡ Energía Mecánica</h3>
+      <p>La energía mecánica es la suma de la energía cinética y potencial:</p>
+      <div class="formula">Em = Ec + Ep</div>
+      <p><strong>Energía cinética:</strong> Ec = ½ · m · v²</p>
+      <p><strong>Energía potencial gravitatoria:</strong> Ep = m · g · h</p>
+      <h3 style="margin-top:10px;">🔋 Conservación</h3>
+      <p>En ausencia de fuerzas no conservativas (rozamiento), la energía mecánica se conserva:</p>
+      <div class="formula">Emᵢ = Emf</div>
+      <p>El trabajo de las fuerzas no conservativas es igual a la variación de energía mecánica:</p>
+      <div class="formula">Wnc = ΔEm</div>`,
+    lab: '📏 <strong>Práctica:</strong> Verificación de la conservación de la energía. Medí la velocidad de un objeto en distintos puntos de su trayectoria y verificá que Em se conserva (o cuantificá la pérdida por rozamiento).',
+    code: 'M6-2026',
+    questions: [
+      { q: "1. La energía cinética se calcula como:", opts: ["m·g·h", "½·m·v²", "F·d", "m·v"], correct: 1, fb: "Correcto: Ec = ½·m·v²." },
+      { q: "2. En ausencia de rozamiento, la energía mecánica total:", opts: ["Aumenta", "Disminuye", "Se conserva", "Depende de la masa"], correct: 2, fb: "Correcto: ley de conservación de la energía mecánica." },
+      { q: "3. Si duplicamos la velocidad de un cuerpo, su energía cinética:", opts: ["Se duplica", "Se cuadruplica", "Se mantiene", "Se reduce a la mitad"], correct: 1, fb: "Correcto: Ec = ½·m·v², al duplicar v, Ec se cuadruplica." },
+      { q: "4. El trabajo de las fuerzas no conservativas es igual a:", opts: ["La energía cinética", "La energía potencial", "La variación de energía mecánica", "La energía total"], correct: 2, fb: "Correcto: Wnc = ΔEm." },
+      { q: "5. En la cima de una montaña rusa, el vagón tiene mayor:", opts: ["Energía cinética", "Energía potencial", "Velocidad", "Aceleración"], correct: 1, fb: "Correcto: a mayor altura, mayor Ep." }
+    ]
+  },
+  {
+    id: 7, icon: '💧', name: 'Fluidos y Presión',
+    theory: `<h3>💧 Fluidos y Presión</h3>
+      <p>Un <strong>fluido</strong> es toda sustancia que se deforma continuamente bajo fuerzas tangenciales.</p>
+      <h3 style="margin-top:10px;">⚖️ Presión</h3>
+      <div class="formula">P = F / A &nbsp;&nbsp; [Pa]</div>
+      <h3 style="margin-top:10px;">🧪 Densidad</h3>
+      <div class="formula">ρ = m / V &nbsp;&nbsp; [kg/m³]</div>
+      <h3 style="margin-top:10px;">💧 Presión Hidrostática</h3>
+      <div class="formula">P = P₀ + ρ·g·h</div>
+      <h3 style="margin-top:10px;">📏 Manómetro en U</h3>
+      <p>Iguala presiones a la misma altura en ambos brazos:</p>
+      <div class="formula">P₁ + ρ₁·g·h₁ = P₂ + ρ₂·g·h₂</div>
+      <h3 style="margin-top:10px;">🌀 Fuerzas Viscosas</h3>
+      <p>Se oponen al movimiento relativo de capas de fluido. Dependen de la viscosidad y la velocidad.</p>`,
+    lab: '📏 <strong>Práctica:</strong> Manómetro en U. Construí un manómetro casero con manguera transparente y agua coloreada. Medí diferencias de presión aplicando presión con una jeringa.',
+    code: 'M7-2026',
+    questions: [
+      { q: "1. La presión se define como:", opts: ["Fuerza por unidad de volumen", "Fuerza por unidad de área", "Masa por unidad de volumen", "Energía por unidad de tiempo"], correct: 1, fb: "Correcto: P = F/A." },
+      { q: "2. La presión hidrostática depende de:", opts: ["Solo la profundidad", "Solo la densidad", "La profundidad y la densidad del fluido", "La forma del recipiente"], correct: 2, fb: "Correcto: P = P₀ + ρ·g·h." },
+      { q: "3. En un manómetro en U, las presiones se igualan:", opts: ["En la superficie libre", "A la misma altura en ambos brazos", "En el fondo del tubo", "En el punto más alto"], correct: 1, fb: "Correcto: principio fundamental de la hidrostática." },
+      { q: "4. Las fuerzas viscosas dependen de:", opts: ["Solo la temperatura", "La viscosidad y la velocidad relativa", "Solo la densidad", "La forma del recipiente"], correct: 1, fb: "Correcto: la viscosidad y el gradiente de velocidad determinan las fuerzas viscosas." },
+      { q: "5. La unidad de presión en el SI es:", opts: ["Newton", "Joule", "Pascal", "Watt"], correct: 2, fb: "Correcto: 1 Pa = 1 N/m²." }
+    ]
+  }
+];
+
+// ============ ESTADO ============
+let state = {
+  apellido: '', xp: 0, teacherMode: false,
+  missions: {} // { missionId: { phase1Done, phase2Done, phase3Done, attempts, lastScore, labCode } }
+};
+
+function initMissions() {
+  MISSIONS.forEach(m => {
+    if (!state.missions[m.id]) {
+      state.missions[m.id] = { phase1Done:false, phase2Done:false, phase3Done:false, attempts:0, lastScore:0, labCode:'' };
+    }
+  });
+}
+
+let currentMission = null;
+let currentQ = 0, score = 0, selectedAnswer = null;
+
+// ============ PERSISTENCIA ============
+function saveState() {
+  if (state.apellido && !state.teacherMode) {
+    localStorage.setItem('ape_mecanica_' + state.apellido.toLowerCase(), JSON.stringify(state));
+  }
+}
+function loadState(apellido) {
+  const saved = localStorage.getItem('ape_mecanica_' + apellido.toLowerCase());
+  if (saved) state = { ...state, ...JSON.parse(saved), apellido };
+  initMissions();
+}
+
+// ============ NAVEGACIÓN ============
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function login() {
+  const ap = document.getElementById('apellido').value.trim();
+  if (!ap) { alert('Ingresá tu apellido'); return; }
+  state.apellido = ap;
+  state.teacherMode = false;
+  loadState(ap);
+  document.getElementById('student-name').textContent = '👤 ' + ap;
+  renderMap();
+  showScreen('screen-map');
+}
+
+function logout() {
+  state = { apellido:'', xp:0, teacherMode:false, missions:{} };
+  currentMission = null;
+  document.getElementById('apellido').value = '';
+  showScreen('screen-login');
+}
+
+// ============ MAPA ============
+function renderMap() {
+  const totalXP = 7 * 50; // 10 lectura + 40 lab por misión
+  const pct = (state.xp / totalXP) * 100;
+  const bar = document.getElementById('xp-bar-fill');
+  bar.style.width = pct + '%';
+  bar.textContent = state.xp + ' XP';
+  document.getElementById('xp-display').textContent = state.xp;
+  
+  let done = 0;
+  Object.values(state.missions).forEach(m => { if (m.phase3Done) done++; });
+  document.getElementById('missions-display').textContent = done;
+
+  const container = document.getElementById('missions-container');
+  container.innerHTML = '';
+  MISSIONS.forEach((m, idx) => {
+    const ms = state.missions[m.id];
+    const prevDone = idx === 0 ? true : state.missions[MISSIONS[idx-1].id].phase3Done;
+    const allDone = ms.phase1Done && ms.phase2Done && ms.phase3Done;
+    let status = '', btnText = '', cls = '';
+    if (allDone) { status = '✅ Completada'; btnText = '✅ Completada'; cls = 'completed'; }
+    else if (!prevDone) { status = '🔒 Bloqueada'; btnText = '🔒 Bloqueada'; cls = 'locked'; }
+    else {
+      if (!ms.phase1Done) { status = '📘 Fase 1 disponible'; btnText = '📘 Comenzar Lectura'; }
+      else if (!ms.phase2Done) { status = '🧠 Fase 2 disponible (Intento #' + (ms.attempts+1) + ')'; btnText = '🧠 Comenzar Evaluación'; }
+      else { status = '🔬 Fase 3 disponible'; btnText = '🔬 Ir al Laboratorio'; }
+    }
+    const card = document.createElement('div');
+    card.className = 'mission-card ' + cls;
+    card.innerHTML = `
+      <strong>${m.icon} Misión ${m.id}: ${m.name}</strong>
+      <span class="badge xp">+50 XP</span>
+      <p><small>${status}</small></p>
+      <button class="btn" ${cls==='locked'||allDone?'disabled':''} onclick="startMission(${m.id})">${btnText}</button>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function startMission(id) {
+  currentMission = MISSIONS.find(m => m.id === id);
+  const ms = state.missions[id];
+  if (!ms.phase1Done) startPhase(1);
+  else if (!ms.phase2Done) startPhase(2);
+  else startPhase(3);
+}
+
+function startPhase(n) {
+  if (n === 1) {
+    document.getElementById('phase1-title').textContent = '📘 ' + currentMission.name + ' · Lectura';
+    document.getElementById('phase1-content').innerHTML = currentMission.theory;
+    showScreen('screen-phase1');
+  } else if (n === 2) {
+    currentQ = 0; score = 0; selectedAnswer = null;
+    loadQuestion();
+    showScreen('screen-phase2');
+  } else if (n === 3) {
+    document.getElementById('phase3-instruction').innerHTML = currentMission.lab;
+    document.getElementById('lab-code').value = '';
+    showScreen('screen-phase3');
+  }
+}
+
+// ============ FASE 1 ============
+function completePhase1() {
+  const ms = state.missions[currentMission.id];
+  if (!ms.phase1Done) { ms.phase1Done = true; state.xp += 10; saveState(); }
+  renderMap();
+  showScreen('screen-map');
+}
+
+// ============ FASE 2 ============
+function loadQuestion() {
+  const q = currentMission.questions[currentQ];
+  document.getElementById('q-current').textContent = currentQ + 1;
+  document.getElementById('q-text').textContent = q.q;
+  const optsDiv = document.getElementById('q-options');
+  optsDiv.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const div = document.createElement('div');
+    div.className = 'option';
+    div.textContent = opt;
+    div.onclick = () => selectOption(i, div);
+    optsDiv.appendChild(div);
+  });
+  document.getElementById('q-feedback').className = 'feedback';
+  document.getElementById('q-feedback').textContent = '';
+  document.getElementById('btn-next').disabled = true;
+  selectedAnswer = null;
+}
+
+function selectOption(i, el) {
+  if (selectedAnswer !== null) return;
+  selectedAnswer = i;
+  const q = currentMission.questions[currentQ];
+  const correct = q.correct;
+  const fb = document.getElementById('q-feedback');
+  document.querySelectorAll('.option').forEach((o, idx) => {
+    if (idx === correct) o.classList.add('correct');
+    else if (idx === i && i !== correct) o.classList.add('wrong');
+  });
+  if (i === correct) {
+    score++;
+    fb.className = 'feedback correct';
+    fb.textContent = '✅ ' + q.fb;
+  } else {
+    fb.className = 'feedback wrong';
+    fb.textContent = '❌ Incorrecto. ' + q.fb;
+  }
+  document.getElementById('btn-next').disabled = false;
+}
+
+function nextQuestion() {
+  currentQ++;
+  if (currentQ >= currentMission.questions.length) finishPhase2();
+  else loadQuestion();
+}
+
+function finishPhase2() {
+  const ms = state.missions[currentMission.id];
+  ms.attempts++;
+  ms.lastScore = score;
+  const passed = score >= 3;
+  if (passed && !ms.phase2Done) { ms.phase2Done = true; }
+  saveState();
+  const alert = document.getElementById('result-alert');
+  if (passed) {
+    alert.className = 'alert success';
+    alert.innerHTML = '✅ <strong>¡Aprobado!</strong> Dominio demostrado.';
+    document.getElementById('btn-to-phase3').disabled = false;
+    document.getElementById('btn-retry').style.display = 'none';
+  } else {
+    alert.className = 'alert warning';
+    alert.innerHTML = '⚠️ <strong>Intento #' + ms.attempts + '</strong>. Necesitás 3/5 para aprobar.';
+    document.getElementById('btn-to-phase3').disabled = true;
+    document.getElementById('btn-retry').style.display = 'inline-block';
+  }
+  document.getElementById('score-display').textContent = score;
+  showScreen('screen-phase2-result');
+}
+
+function retryPhase2() { startPhase(2); }
+
+// ============ FASE 3 ============
+function validateLab() {
+  const code = document.getElementById('lab-code').value.trim().toUpperCase();
+  if (!code) { alert('Ingresá el código'); return; }
+  if (code === currentMission.code || code.startsWith('M' + currentMission.id + '-')) {
+    const ms = state.missions[currentMission.id];
+    ms.phase3Done = true;
+    ms.labCode = code;
+    state.xp += 40;
+    saveState();
+    // ¿Completó todas?
+    const allDone = Object.values(state.missions).every(m => m.phase3Done);
+    if (allDone) {
+      document.getElementById('final-name').textContent = state.apellido;
+      document.getElementById('final-xp').textContent = state.xp;
+      showScreen('screen-final');
+    } else {
+      renderMap();
+      showScreen('screen-map');
+    }
+  } else {
+    alert('❌ Código inválido. Pedile el código correcto al docente.');
+  }
+}
+
+// ============ DOCENTE ============
+function teacherLogin() {
+  const pass = document.getElementById('teacher-pass').value;
+  if (pass === 'docente2026') {
+    state.teacherMode = true;
+    initMissions();
+    renderTeacherTable();
+    showScreen('screen-teacher');
+  } else alert('Clave incorrecta');
+}
+
+function renderTeacherTable() {
+  const tbody = document.getElementById('teacher-tbody');
+  tbody.innerHTML = '';
+  const keys = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k.startsWith('ape_mecanica_')) keys.push(k);
+  }
+  if (keys.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">Sin registros</td></tr>';
+    return;
+  }
+  keys.forEach(k => {
+    const s = JSON.parse(localStorage.getItem(k));
+    let lastMission = '-', estado = 'Sin iniciar', att = 0, sc = 0, code = '-';
+    if (s.missions) {
+      for (let i = 7; i >= 1; i--) {
+        const m = s.missions[i];
+        if (m && (m.phase1Done || m.phase2Done || m.phase3Done)) {
+          lastMission = 'M' + i;
+          att = m.attempts; sc = m.lastScore; code = m.labCode || '-';
+          if (m.phase3Done) estado = '✅ Completa';
+          else if (m.phase2Done) estado = '🔬 En Lab';
+          else if (m.phase1Done) estado = '🧠 En Eval';
+          else estado = '📘 En Lectura';
+          break;
+        }
+      }
+    }
+    tbody.innerHTML += `<tr><td>${s.apellido}</td><td>${lastMission}</td><td>${att}</td><td>${sc}/5</td><td>${estado}</td><td>${code}</td></tr>`;
+  });
+}
+
+function resetStudent() {
+  const ap = document.getElementById('reset-apellido').value.trim();
+  if (!ap) { alert('Ingresá un apellido'); return; }
+  if (confirm('¿Borrar progreso de ' + ap + '?')) {
+    localStorage.removeItem('ape_mecanica_' + ap.toLowerCase());
+    document.getElementById('reset-apellido').value = '';
+    renderTeacherTable();
+  }
+}
+</script>
 </body>
 </html>
